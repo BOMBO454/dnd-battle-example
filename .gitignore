@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.test-dist/
+.model-build/
+.codegraph/
+.playwright-cli/
+.signaling-rooms.json*

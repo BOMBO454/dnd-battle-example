@@ -1,0 +1,22 @@
+{
+  "name": "dnd-battle-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "signal": "node scripts/signaling.mjs",
+    "models:export": "tsc --outDir .model-build --rootDir src --target ES2022 --module ESNext --moduleResolution Bundler --rewriteRelativeImportExtensions --skipLibCheck src/models/miniatures.ts src/models/scenery.ts src/models/floor.ts src/models/river-tiles.ts && node scripts/export-models.mjs",
+    "test": "tsc --outDir .test-dist --rootDir src --target ES2022 --module ESNext --moduleResolution Bundler --rewriteRelativeImportExtensions --skipLibCheck src/board.ts src/layout.ts src/combat.ts src/river.ts src/party.ts && node --test tests/board.test.mjs tests/combat.test.mjs tests/party.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "@types/three": "0.185.4",
+    "typescript": "5.9.3",
+    "vite": "7.3.6"
+  }
+}
